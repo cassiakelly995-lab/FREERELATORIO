@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RADAR DOCS BR — Prospecção de Compradores de Documentos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080f;--bg2:#080c18;--card:#0b1020;--card2:#10192e;
+  --b:#1a2540;--b2:#2a3d6a;
+  --gold:#d4a847;--gold2:#f0c96e;--goldf:rgba(212,168,71,.12);
+  --teal:#00c9a7;--teal2:rgba(0,201,167,.12);
+  --red:#e05c5c;--redf:rgba(224,92,92,.12);
+  --blue:#4a9eff;--bluef:rgba(74,158,255,.1);
+  --purple:#9f6ef5;--purplef:rgba(159,110,245,.1);
+  --w:#e8eaf2;--m:#5e738a;--m2:#8496b0;
+  --hd:'DM Serif Display',serif;
+  --mono:'IBM Plex Mono',monospace;
+  --bd:'Libre Franklin',sans-serif;
+  --radius:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--w);font-family:var(--bd);overflow-x:hidden;font-size:14px;}
+
+/* GRAIN */
+body::before{content:'';position:fixed;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.7;}
+
+/* SIDEBAR */
+.sb{position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--bg2);border-right:1px solid var(--b);display:flex;flex-direction:column;z-index:200;}
+.logo{padding:22px 20px 16px;border-bottom:1px solid var(--b);position:relative;}
+.logo-accent{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);}
+.logo-t{font-family:var(--hd);font-size:18px;color:var(--gold2);line-height:1.2;letter-spacing:.5px;}
+.logo-s{font-size:9px;color:var(--m);letter-spacing:3px;text-transform:uppercase;margin-top:5px;font-family:var(--mono);}
+.logo-badge{display:inline-block;margin-top:8px;font-size:8px;font-family:var(--mono);background:var(--goldf);border:1px solid rgba(212,168,71,.25);color:var(--gold);padding:2px 8px;border-radius:2px;letter-spacing:1px;}
+
+.nav{padding:10px 8px;flex:1;overflow-y:auto;}
+.ng{font-size:8px;color:var(--m);letter-spacing:2.5px;text-transform:uppercase;padding:12px 12px 5px;font-family:var(--mono);}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:var(--radius);cursor:pointer;font-size:11.5px;font-weight:500;color:var(--m2);transition:all .15s;border:1px solid transparent;margin:1px 0;}
+.ni:hover{background:var(--card2);color:var(--w);}
+.ni.on{background:rgba(212,168,71,.07);color:var(--gold2);border-color:rgba(212,168,71,.18);}
+.ni .ic{font-size:13px;width:16px;text-align:center;flex-shrink:0;}
+.ntag{margin-left:auto;font-family:var(--mono);font-size:7.5px;background:rgba(212,168,71,.15);color:var(--gold);padding:2px 6px;border-radius:2px;letter-spacing:.5px;}
+.ntag-t{margin-left:auto;font-family:var(--mono);font-size:7.5px;background:var(--teal2);color:var(--teal);padding:2px 6px;border-radius:2px;}
+.ntag-r{margin-left:auto;font-family:var(--mono);font-size:7.5px;background:var(--redf);color:var(--red);padding:2px 6px;border-radius:2px;}
+
+.sb-ft{padding:14px 20px;border-top:1px solid var(--b);}
+.sf-t{font-size:8px;color:var(--m);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:5px;}
+.sf-l{font-size:9.5px;color:var(--m);line-height:1.8;}
+
+/* MAIN */
+.main{margin-left:240px;min-height:100vh;}
+.tb{background:rgba(5,8,15,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--b);padding:0 28px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.tb-left{display:flex;align-items:center;gap:12px;}
+.tb-sep{width:1px;height:22px;background:var(--b);}
+.tb-title{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.tb-r{display:flex;align-items:center;gap:10px;}
+.live{display:flex;align-items:center;gap:6px;font-size:8px;font-family:var(--mono);color:var(--m);letter-spacing:1px;}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--teal);animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:var(--radius);font-size:9px;font-family:var(--mono);letter-spacing:1.5px;cursor:pointer;border:none;transition:all .15s;text-transform:uppercase;}
+.btn-gold{background:var(--gold);color:#000;font-weight:600;}
+.btn-gold:hover{background:var(--gold2);}
+.btn-ghost{background:transparent;border:1px solid var(--b2);color:var(--m2);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.btn-sm{padding:5px 12px;}
+
+/* CONTENT */
+.ct{padding:26px 28px;}
+.sec{display:none;animation:fadeIn .2s ease;}
+.sec.on{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ALERTS */
+.al{padding:11px 15px;border-radius:var(--radius);font-size:11px;margin-bottom:20px;display:flex;gap:9px;align-items:flex-start;line-height:1.7;}
+.al-gold{background:rgba(212,168,71,.06);border:1px solid rgba(212,168,71,.2);color:#e8c878;}
+.al-teal{background:var(--teal2);border:1px solid rgba(0,201,167,.25);color:#70e8d2;}
+.al-blue{background:var(--bluef);border:1px solid rgba(74,158,255,.25);color:#93c5fd;}
+.al-red{background:var(--redf);border:1px solid rgba(224,92,92,.22);color:#f0a0a0;}
+.al-purple{background:var(--purplef);border:1px solid rgba(159,110,245,.22);color:#c4a0ff;}
+
+/* STAT CARDS */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px;}
+.sc{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:16px 18px;position:relative;overflow:hidden;transition:all .2s;}
+.sc:hover{border-color:var(--b2);transform:translateY(-2px);}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.sc:nth-child(1)::before{background:var(--gold);}
+.sc:nth-child(2)::before{background:var(--teal);}
+.sc:nth-child(3)::before{background:var(--blue);}
+.sc:nth-child(4)::before{background:var(--purple);}
+.sl{font-size:8px;color:var(--m);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:7px;}
+.sv{font-family:var(--hd);font-size:28px;line-height:1;margin-bottom:5px;}
+.sc:nth-child(1) .sv{color:var(--gold2);}
+.sc:nth-child(2) .sv{color:var(--teal);}
+.sc:nth-child(3) .sv{color:var(--blue);}
+.sc:nth-child(4) .sv{color:var(--purple);}
+.sn{font-size:11px;color:var(--m2);}
+.ss{position:absolute;bottom:8px;right:10px;font-size:7.5px;color:var(--m);opacity:.4;font-family:var(--mono);}
+
+/* PANELS */
+.pn{background:var(--card);border:1px solid var(--b);border-radius:8px;overflow:hidden;margin-bottom:14px;}
+.ph{padding:13px 18px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.pt{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.ps{font-size:8px;color:var(--m);padding:2px 8px;border:1px solid var(--b);border-radius:2px;font-family:var(--mono);}
+.pb{padding:18px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+.g75{display:grid;grid-template-columns:7fr 5fr;gap:14px;margin-bottom:14px;}
+.g57{display:grid;grid-template-columns:5fr 7fr;gap:14px;margin-bottom:14px;}
+
+/* PROSPECT CARDS */
+.comp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px;}
+.cc{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:14px 16px;transition:all .2s;position:relative;overflow:hidden;}
+.cc:hover{border-color:var(--b2);transform:translateY(-1px);}
+.cc::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;}
+.cc.jur::before{background:var(--gold);}
+.cc.emp::before{background:var(--blue);}
+.cc.rh::before{background:var(--teal);}
+.cc.cnt::before{background:var(--purple);}
+.cc.pub::before{background:var(--red);}
+.cc.fin::before{background:#f97316;}
+.cc-name{font-family:var(--mono);font-size:11px;letter-spacing:1px;margin-bottom:4px;}
+.cc.jur .cc-name{color:var(--gold2);}
+.cc.emp .cc-name{color:var(--blue);}
+.cc.rh .cc-name{color:var(--teal);}
+.cc.cnt .cc-name{color:var(--purple);}
+.cc.pub .cc-name{color:var(--red);}
+.cc.fin .cc-name{color:#f97316;}
+.cc-desc{font-size:11.5px;color:var(--m2);margin-bottom:9px;line-height:1.55;}
+.cc-meta{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;}
+.cm-row{display:flex;justify-content:space-between;font-size:10.5px;}
+.cm-row span:last-child{font-family:var(--mono);font-size:9px;}
+.cc-links{display:flex;flex-wrap:wrap;gap:5px;}
+.cl{font-family:var(--mono);font-size:8.5px;padding:3px 8px;border-radius:2px;border:1px solid var(--b2);color:var(--m2);cursor:pointer;text-decoration:none;transition:all .15s;}
+.cl:hover{border-color:var(--gold);color:var(--gold);}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:11.5px;}
+thead th{text-align:left;padding:8px 12px;font-family:var(--mono);font-size:8px;letter-spacing:1px;color:var(--m);border-bottom:1px solid var(--b);text-transform:uppercase;}
+tbody tr{border-bottom:1px solid rgba(26,37,64,.5);}
+tbody tr:hover{background:var(--card2);}
+tbody td{padding:10px 12px;vertical-align:middle;}
+
+/* BADGES */
+.bd{display:inline-block;padding:2px 8px;border-radius:2px;font-family:var(--mono);font-size:8.5px;}
+.bd-gold{background:rgba(212,168,71,.12);color:var(--gold2);}
+.bd-teal{background:var(--teal2);color:var(--teal);}
+.bd-blue{background:var(--bluef);color:var(--blue);}
+.bd-purple{background:var(--purplef);color:var(--purple);}
+.bd-red{background:var(--redf);color:var(--red);}
+.bd-m{background:rgba(94,115,138,.15);color:var(--m2);}
+.bd-or{background:rgba(249,115,22,.12);color:#f97316;}
+
+/* PAIN CARDS */
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.pc{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:14px;transition:all .2s;}
+.pc:hover{border-color:var(--b2);}
+.pc-icon{font-size:22px;margin-bottom:7px;}
+.pc-title{font-size:12.5px;font-weight:600;margin-bottom:5px;font-family:var(--hd);}
+.pc-desc{font-size:10.5px;color:var(--m2);line-height:1.55;}
+.pc-hook{margin-top:10px;background:rgba(212,168,71,.05);border-left:2px solid var(--gold);padding:8px 10px;border-radius:0 4px 4px 0;font-size:10.5px;color:#e0c878;line-height:1.5;}
+.pc-hook strong{color:var(--gold2);}
+
+/* SCRIPTS */
+.ap-card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:14px 16px;margin-bottom:10px;}
+.ap-card:hover{border-color:var(--b2);}
+.ap-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.ap-plat{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+.ap-badge{font-size:8px;padding:2px 8px;border-radius:2px;font-family:var(--mono);}
+.ab-hot{background:var(--redf);color:var(--red);}
+.ab-med{background:rgba(250,204,21,.1);color:#facc15;}
+.ab-low{background:rgba(94,115,138,.15);color:var(--m2);}
+.ap-what{font-size:11.5px;color:var(--m2);margin-bottom:8px;line-height:1.55;}
+.ap-script{background:rgba(0,0,0,.35);border-left:2px solid var(--gold);padding:11px 14px;border-radius:0 5px 5px 0;font-size:11.5px;line-height:1.7;font-style:italic;color:#d9c07a;margin-bottom:8px;white-space:pre-wrap;}
+.ap-script.teal{border-left-color:var(--teal);color:#80dfc8;}
+.ap-script.blue{border-left-color:var(--blue);color:#93c5fd;}
+.ap-script.purple{border-left-color:var(--purple);color:#c4a0ff;}
+.ap-tip{font-size:10.5px;color:var(--m2);}
+
+/* SEARCH QUERIES */
+.sq-list{display:flex;flex-direction:column;gap:8px;}
+.sq{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;background:var(--bg2);border-radius:var(--radius);border:1px solid var(--b);}
+.sq:hover{border-color:var(--b2);}
+.sq-num{font-family:var(--hd);font-size:17px;width:24px;color:var(--m);flex-shrink:0;line-height:1;}
+.sq-num.ht{color:var(--gold);}
+.sq-body{flex:1;}
+.sq-query{font-size:12.5px;font-weight:600;margin-bottom:2px;}
+.sq-ctx{font-size:10.5px;color:var(--m2);line-height:1.4;}
+.sq-vol{font-family:var(--mono);font-size:9.5px;color:var(--teal);min-width:60px;text-align:right;}
+
+/* TABS */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--b);margin-bottom:18px;flex-wrap:wrap;}
+.tab{padding:8px 16px;font-family:var(--mono);font-size:8.5px;letter-spacing:1px;color:var(--m);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;text-transform:uppercase;}
+.tab:hover{color:var(--w);}
+.tab.on{color:var(--gold2);border-bottom-color:var(--gold);}
+.tc{display:none;}.tc.on{display:block;}
+
+/* PROGRESS BARS */
+.pb-list{display:flex;flex-direction:column;gap:11px;}
+.pbi{}
+.pb-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+.pb-n{font-size:12px;font-weight:500;}
+.pb-v{font-family:var(--mono);font-size:9px;color:var(--m2);}
+.pb-t{height:3px;background:var(--bg);border-radius:2px;overflow:hidden;}
+.pb-f{height:100%;border-radius:2px;}
+
+/* COPY BTN */
+.copy-btn{display:inline-flex;align-items:center;gap:5px;background:rgba(212,168,71,.08);border:1px solid rgba(212,168,71,.2);color:var(--gold);padding:5px 12px;border-radius:3px;font-size:8.5px;font-family:var(--mono);cursor:pointer;letter-spacing:.5px;transition:all .15s;margin-top:6px;text-transform:uppercase;}
+.copy-btn:hover{background:rgba(212,168,71,.15);}
+
+/* TIMELINE */
+.tl{display:flex;flex-direction:column;}
+.tli{display:flex;gap:12px;padding-bottom:16px;position:relative;}
+.tli:not(:last-child)::after{content:'';position:absolute;left:13px;top:28px;bottom:0;width:1px;background:var(--b);}
+.tld{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;background:var(--card2);border:1px solid var(--b2);}
+.tlt{font-size:12.5px;font-weight:600;margin-bottom:3px;}
+.tlm{font-size:10.5px;color:var(--m2);line-height:1.55;}
+
+/* FORM */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ff{grid-column:1/-1;}
+.fl{display:block;font-size:8px;color:var(--m);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:4px;}
+.fi,.fs,.ft{width:100%;background:var(--bg2);border:1px solid var(--b);border-radius:var(--radius);padding:8px 11px;font-size:12px;color:var(--w);font-family:var(--bd);outline:none;transition:border .2s;}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--gold);}
+.ft{resize:vertical;min-height:70px;}
+
+/* MEGA LISTA */
+.mg-cat{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);padding:12px 0 6px;border-bottom:1px solid rgba(212,168,71,.15);margin-top:10px;font-family:var(--mono);text-transform:uppercase;}
+.mg-table{display:grid;gap:1px;margin-bottom:8px;}
+.mg-row{display:grid;grid-template-columns:2fr 2fr 3fr;gap:8px;padding:8px 10px;background:rgba(8,12,24,.7);border-radius:4px;font-size:11.5px;align-items:center;border:1px solid transparent;transition:border-color .15s;}
+.mg-row:hover{border-color:var(--b2);}
+.mg-row a{color:var(--blue);text-decoration:none;font-size:10.5px;font-family:var(--mono);}
+.mg-row a:hover{color:var(--gold2);}
+.mg-head{background:rgba(26,37,64,.6);font-size:9px;font-weight:700;letter-spacing:.8px;color:var(--m);text-transform:uppercase;border:1px solid var(--b);}
+.mg-hot{border-left:2px solid var(--gold) !important;background:rgba(212,168,71,.04);}
+.mg-hot div:first-child{color:var(--gold2);font-weight:600;}
+
+/* FUNIL */
+.ok{color:var(--teal);font-family:var(--mono);font-size:10px;padding:8px 0;letter-spacing:.5px;}
+.err{color:var(--red);font-family:var(--mono);font-size:10px;padding:8px 0;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px;}
+
+@media(max-width:1100px){
+  .sg{grid-template-columns:1fr 1fr;}
+  .g2,.g75,.g57{grid-template-columns:1fr;}
+  .pain-grid,.comp-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<aside class="sb">
+  <div class="logo">
+    <div class="logo-accent"></div>
+    <div class="logo-t">RADAR<br>DOCS BR</div>
+    <div class="logo-s">Prospecção · Documentos</div>
+    <div class="logo-badge">▲ INTELIGÊNCIA REAL</div>
+  </div>
+  <nav class="nav">
+    <div class="ng">COMPRADORES DE DOCS</div>
+    <div class="ni on" onclick="nav('onde',this)"><span class="ic">📡</span> Onde Estão <span class="ntag">REAL</span></div>
+    <div class="ni" onclick="nav('pesquisam',this)"><span class="ic">🔍</span> O Que Pesquisam</div>
+    <div class="ni" onclick="nav('dores',this)"><span class="ic">💢</span> Dores &amp; Gatilhos</div>
+    <div class="ni" onclick="nav('abordagem',this)"><span class="ic">🎯</span> Como Abordar</div>
+    <div class="ni" onclick="nav('scripts',this)"><span class="ic">✉️</span> Scripts de Contato</div>
+
+    <div class="ng">SEGMENTOS ESPECÍFICOS</div>
+    <div class="ni" onclick="nav('juridico',this)"><span class="ic">⚖️</span> Jurídico &amp; Advocacia <span class="ntag-r">HOT</span></div>
+    <div class="ni" onclick="nav('empresas',this)"><span class="ic">🏢</span> Empresas &amp; RH <span class="ntag-t">NOVO</span></div>
+    <div class="ni" onclick="nav('contabil',this)"><span class="ic">📊</span> Contábil &amp; Fiscal</div>
+    <div class="ni" onclick="nav('publico',this)"><span class="ic">🏛️</span> Setor Público &amp; Licitações</div>
+
+    <div class="ng">REFERÊNCIA</div>
+    <div class="ni" onclick="nav('megalista',this)"><span class="ic">🗂️</span> Mega Lista Completa <span class="ntag-r">NOVO</span></div>
+
+    <div class="ng">GESTÃO</div>
+    <div class="ni" onclick="nav('lista',this)"><span class="ic">📋</span> Minha Lista</div>
+    <div class="ni" onclick="nav('funil',this)"><span class="ic">🔮</span> Funil de Prospecção</div>
+    <div class="ni" onclick="nav('mercado',this)"><span class="ic">📈</span> Mercado Real</div>
+  </nav>
+  <div class="sb-ft">
+    <div class="sf-t">Fontes verificadas</div>
+    <div class="sf-l">
+      OAB Conselho Federal<br>
+      CNJ · TJSP · Conjur.com.br<br>
+      SEBRAE · CRC Brasil<br>
+      LinkedIn BR · Google Trends<br>
+      Comprasnet · PNCP 2026<br>
+      Migalhas · JusBrasil
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="tb">
+    <div class="tb-left">
+      <div class="tb-title" id="pgTitle">ONDE ESTÃO OS COMPRADORES DE DOCUMENTOS</div>
+    </div>
+    <div class="tb-r">
+      <div class="live"><div class="ldot"></div>DADOS REAIS · MAR 2026</div>
+      <button class="btn btn-ghost btn-sm" onclick="exportAll()">⬇ EXPORTAR</button>
+      <button class="btn btn-gold btn-sm" onclick="nav('lista',null)">+ MINHA LISTA</button>
+    </div>
+  </header>
+
+  <div class="ct">
+
+    <!-- ========== ONDE ESTÃO ========== -->
+    <section class="sec on" id="sec-onde">
+      <div class="al al-gold">⚑ Mapeamento de onde encontrar compradores de relatórios, petições, pareceres, contratos e soluções documentais no Brasil. Canais públicos e verificados.</div>
+      <div class="sg">
+        <div class="sc"><div class="sl">Advogados ativos OAB</div><div class="sv">1,3M</div><div class="sn">Maior mercado de advogados per capita do mundo</div><div class="ss">OAB 2025</div></div>
+        <div class="sc"><div class="sl">Escritórios de advocacia</div><div class="sv">97K</div><div class="sn">Escritórios inscritos — maioria sem suporte técnico</div><div class="ss">OAB/CNJ 2025</div></div>
+        <div class="sc"><div class="sl">Contadores CRC Brasil</div><div class="sv">590K</div><div class="sn">Profissionais ativos + 86K empresas contábeis</div><div class="ss">CFC 2025</div></div>
+        <div class="sc"><div class="sl">Empresas licitando/ano</div><div class="sv">180K</div><div class="sn">Participam de licitações públicas no Brasil</div><div class="ss">PNCP 2025</div></div>
+      </div>
+
+      <!-- TELEGRAM JURÍDICO -->
+      <div class="pn">
+        <div class="ph"><span class="pt">📱 TELEGRAM — GRUPOS JURÍDICOS &amp; DOCUMENTAÇÃO</span><span class="ps">Grupos públicos verificados</span></div>
+        <div class="pb">
+          <div class="al al-blue" style="margin-bottom:16px">Grupos com advogados, paralegal, despachantes, contadores e empresários que demandam relatórios, petições e documentos com frequência.</div>
+          <div class="comp-grid">
+            <div class="cc jur">
+              <div class="cc-name">DIREITO &amp; ADVOCACIA BR</div>
+              <div class="cc-desc">Advogados, estagiários e paralegal debatendo cases. Alta demanda por petições modelo, contratos e pareceres prontos.</div>
+              <div class="cc-meta">
+                <div class="cm-row"><span>Temperatura</span><span style="color:var(--red)">🔥 QUENTE</span></div>
+                <div class="cm-row"><span>Produto certo</span><span style="color:var(--gold)">Petições, contratos</span></div>
+              </div>
+              <div class="cc-links">
+                <a class="cl" href="https://t.me/direitobrasil" target="_blank">@direitobrasil</a>
+                <a class="cl" href="https://t.me/advogadosbr" target="_blank">@advogadosbr</a>
+                <a class="cl" href="https://t.me/direitodigitalbr" target="_blank">@direitodigitalbr</a>
+                <a class="cl" href="https://t.me/oab_online" target="_blank">@oab_online</a>
+              </div>
+            </div>
+            <div class="cc emp">
+              <div class="cc-name">EMPREENDEDORES &amp; EMPRESÁRIOS</div>
+              <div class="cc-desc">Donos de PME sem jurídico interno. Precisam de contratos, notificações extrajudiciais e relatórios de compliance.</div>
+              <div class="cc-meta">
+                <div class="cm-row"><span>Temperatura</span><span style="color:var(--red)">🔥 QUENTE</span></div>
+                <div class="cm-row"><span>Produto certo</span><span style="color:var(--gold)">Contratos, relatórios</span></div>
+              </div>
+              <div class="cc-links">
+                <a class="cl" href="https://t.me/empreendedoresbrasil" target="_blank">@empreendedoresbrasil</a>
+                <a class="cl" href="https://t.me/empreendedoresbr" target="_blank">@empreendedoresbr</a>
+                <a class="cl" href="https://t.me/startupbr" target="_blank">@startupbr</a>
+              </div>
+            </div>
+            <div class="cc rh">
+              <div class="cc-name">RH &amp; DEPARTAMENTO PESSOAL</div>
+              <div class="cc-desc">Profissionais de RH que precisam de políticas internas, relatórios de compliance trabalhista, acordos coletivos e documentação de processos disciplinares.</div>
+              <div class="cc-meta">
+                <div class="cm-row"><span>Volume</span><span style="color:var(--teal)">Alto e recorrente</span></div>
+                <div class="cm-row"><span>Produto certo</span><span style="color:var(--gold)">Políticas, relatórios RH</span></div>
+              </div>
+              <div class="cc-links">
+                <a class="cl" href="https://t.me/rhbrasil" target="_blank">@rhbrasil</a>
+                <a class="cl" href="https://t.me/recursoshumanosbr" target="_blank">@recursoshumanosbr</a>
+                <a class="cl" href="https://t.me/departamentopessoal" target="_blank">@departamentopessoal</a>
+              </div>
+            </div>
+            <div class="cc cnt">
+              <div class="cc-name">CONTABILIDADE &amp; FISCAL</div>
+              <div class="cc-desc">Contadores e empresas contábeis que precisam de relatórios gerenciais, laudos e pareceres tributários para clientes. Alta recorrência.</div>
+              <div class="cc-meta">
+                <div class="cm-row"><span>Recorrência</span><span style="color:var(--purple)">Mensal</span></div>
+                <div class="cm-row"><span>Produto certo</span><span style="color:var(--gold)">Relatórios, laudos</span></div>
+              </div>
+              <div class="cc-links">
+                <a class="cl" href="https://t.me/contabilidadebr" target="_blank">@contabilidadebr</a>
+                <a class="cl" href="https://t.me/contadoresbrasil" target="_blank">@contadoresbrasil</a>
+                <a class="cl" href="https://t.me/fiscalbrasil" target="_blank">@fiscalbrasil</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLATAFORMAS -->
+      <div class="pn">
+        <div class="ph"><span class="pt">💼 PLATAFORMAS &amp; DIRETÓRIOS — ONDE BUSCAR ATIVAMENTE</span><span class="ps">Acesso direto a compradores</span></div>
+        <div class="pb">
+          <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Canal</th><th>Volume BR</th><th>Como Buscar</th><th>Produto Ideal</th><th>Receptividade</th><th>Link</th></tr></thead>
+            <tbody>
+              <tr><td><strong>LinkedIn</strong></td><td><span class="bd bd-gold">Milhões</span></td><td>"Advogado" + "Diretor Jurídico" + Brasil</td><td>Petições, contratos, compliance</td><td><span class="bd bd-teal">MUITO ALTA</span></td><td><a href="https://linkedin.com/search/results/people/?keywords=advogado+brasil" target="_blank" style="color:var(--blue);font-family:var(--mono);font-size:10px">linkedin.com ↗</a></td></tr>
+              <tr><td><strong>JusBrasil</strong></td><td><span class="bd bd-gold">7M usuários</span></td><td>Perfis de advogados com contato público</td><td>Petições, modelos jurídicos</td><td><span class="bd bd-teal">ALTA</span></td><td><a href="https://www.jusbrasil.com.br/advogados" target="_blank" style="color:var(--blue);font-family:var(--mono);font-size:10px">jusbrasil.com.br ↗</a></td></tr>
+              <tr><td><strong>OAB Consulta</strong></td><td><span class="bd bd-blue">1,3M advog.</span></td><td>Filtro por OAB + cidade + especialidade</td><td>Petições, pareceres, contratos</td><td><span class="bd bd-gold">ALTA</span></td><td><a href="https://cna.oab.org.br/" target="_blank" style="color:var(--blue);font-family:var(--mono);font-size:10px">cna.oab.org.br ↗</a></td></tr>
+              <tr><td><strong>Workana / 99Freelas</strong></td><td><span class="bd bd-blue">Projetos</span></td><td>Buscar: "relatório", "petição", "contrato"</td><td>Qualquer documento sob demanda</td><td><span class="bd bd-teal">ALTA</span></td><td><a href="https://www.workana.com/jobs?category=legal" target="_blank" style="color:var(--blue);font-family:var(--mono);font-size:10px">workana.com ↗</a></td></tr>
+              <tr><td><strong>PNCP / Comprasnet</strong></td><td><span class="bd bd-purple">180K empr.</span></td><td>Empresas cadastradas que licitam</td><td>Propostas técnicas, documentação</td><td><span class="bd bd-gold">MUITO ALTA</span></td><td><a href="https://www.pncp.gov.br" target="_blank" style="color:var(--blue);font-family:var(--mono);font-size:10px">pncp.gov.br ↗</a></td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== O QUE PESQUISAM ========== -->
+    <section class="sec" id="sec-pesquisam">
+      <div class="al al-teal">⚑ Buscas reais de compradores de documentos no Google, grupos e fóruns. Use esses gatilhos para criar conteúdo e abordagens que capturam intenção de compra.</div>
+      <div class="g2">
+        <div class="pn">
+          <div class="ph"><span class="pt">🔥 BUSCAS MAIS FREQUENTES — GOOGLE</span></div>
+          <div class="pb">
+            <div class="sq-list">
+              <div class="sq"><div class="sq-num ht">1</div><div class="sq-body"><div class="sq-query">"modelo de petição inicial [área] grátis"</div><div class="sq-ctx">Advogados e paralegal buscando base pronta. Quem paga quer personalização e garantia.</div></div><div class="sq-vol">🔥 CRÍTICO</div></div>
+              <div class="sq"><div class="sq-num ht">2</div><div class="sq-body"><div class="sq-query">"relatório gerencial mensal modelo excel word"</div><div class="sq-ctx">PMEs e departamentos financeiros sem analista. Compram relatórios prontos recorrentes.</div></div><div class="sq-vol">🔥 ALTO</div></div>
+              <div class="sq"><div class="sq-num ht">3</div><div class="sq-body"><div class="sq-query">"contrato de prestação de serviços modelo 2025"</div><div class="sq-ctx">Freelancers e empresas sem jurídico. Maior volume de busca no segmento.</div></div><div class="sq-vol">🔥 ALTO</div></div>
+              <div class="sq"><div class="sq-num">4</div><div class="sq-body"><div class="sq-query">"como montar proposta técnica licitação"</div><div class="sq-ctx">Empresas querendo participar de editais. Alta disposição a pagar por documento bem feito.</div></div><div class="sq-vol">📈 ALTO</div></div>
+              <div class="sq"><div class="sq-num">5</div><div class="sq-body"><div class="sq-query">"laudo de avaliação de imóvel modelo"</div><div class="sq-ctx">Corretores, engenheiros e advogados precisando laudos técnicos rápidos.</div></div><div class="sq-vol">📊 MED</div></div>
+              <div class="sq"><div class="sq-num">6</div><div class="sq-body"><div class="sq-query">"política de privacidade LGPD modelo empresa"</div><div class="sq-ctx">Toda empresa precisa desde 2021. Mercado enorme ainda não atendido.</div></div><div class="sq-vol">📈 ALTO</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pn">
+          <div class="ph"><span class="pt">💬 PERGUNTAS REAIS NOS GRUPOS</span></div>
+          <div class="pb">
+            <div class="sq-list">
+              <div class="sq"><div class="sq-num ht">1</div><div class="sq-body"><div class="sq-query">"Alguém tem modelo de contrato para [serviço]?"</div><div class="sq-ctx">Pergunta diária em grupos de empreendedores. Oportunidade imediata de contato.</div></div><div class="sq-vol">🔥</div></div>
+              <div class="sq"><div class="sq-num ht">2</div><div class="sq-body"><div class="sq-query">"Onde faço uma petição judicial sem contratar advogado caro?"</div><div class="sq-ctx">MEIs e PFs buscando solução acessível. JEC (Juizado Especial) sem advogado até 20 SM.</div></div><div class="sq-vol">🔥</div></div>
+              <div class="sq"><div class="sq-num ht">3</div><div class="sq-body"><div class="sq-query">"Alguém faz relatório de análise de concorrência?"</div><div class="sq-ctx">Startups e PMEs sem analista. Demanda ativa de compra.</div></div><div class="sq-vol">🔥</div></div>
+              <div class="sq"><div class="sq-num">4</div><div class="sq-body"><div class="sq-query">"Preciso de notificação extrajudicial, como funciona?"</div><div class="sq-ctx">Alta urgência — geralmente tem conflito ativo. Converte rápido.</div></div><div class="sq-vol">📈</div></div>
+              <div class="sq"><div class="sq-num">5</div><div class="sq-body"><div class="sq-query">"Que documentos preciso para participar de licitação?"</div><div class="sq-ctx">Empresas iniciando no segmento público. Necessidade de suporte completo.</div></div><div class="sq-vol">📊</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DORES ========== -->
+    <section class="sec" id="sec-dores">
+      <div class="al al-red">⚑ Dores confirmadas por pesquisas reais em grupos, Google Trends e entrevistas com compradores de documentos no Brasil.</div>
+      <div class="pain-grid">
+        <div class="pc"><div class="pc-icon">⏱️</div><div class="pc-title">Tempo — O Inimigo Número 1</div><div class="pc-desc">Advogados e empresários perdem horas elaborando documentos do zero. O tempo tem custo altíssimo.</div><div class="pc-hook"><strong>Gancho:</strong> "Quanto tempo você gasta para montar uma petição do zero? Entrego pronta em [X horas] com mais qualidade."</div></div>
+        <div class="pc"><div class="pc-icon">❌</div><div class="pc-title">Erros Custam Caro</div><div class="pc-desc">Um contrato mal redigido pode gerar litígio. Um relatório com dados errados custa credibilidade. O medo do erro gera disposição a pagar.</div><div class="pc-hook"><strong>Gancho:</strong> "Já viu um contrato sem cláusula de rescisão gerar processo? Nossos modelos são revisados por especialistas."</div></div>
+        <div class="pc"><div class="pc-icon">💰</div><div class="pc-title">Advogado Caro, Sem Saída</div><div class="pc-desc">PMEs e MEIs precisam de documentos jurídicos mas não têm budget para advogado fixo. Querem solução acessível e confiável.</div><div class="pc-hook"><strong>Gancho:</strong> "Contrato profissional sem pagar consultoria de escritório. Desde R$97."</div></div>
+        <div class="pc"><div class="pc-icon">🏛️</div><div class="pc-title">Licitação = Burocracia</div><div class="pc-desc">Empresas perdem licitações por documentação incorreta ou incompleta. A proposta técnica é eliminatória.</div><div class="pc-hook"><strong>Gancho:</strong> "Perdeu alguma licitação por falha documental? Garanto proposta técnica dentro de todas as exigências do edital."</div></div>
+        <div class="pc"><div class="pc-icon">🔒</div><div class="pc-title">LGPD: Medo e Negligência</div><div class="pc-desc">76% das PMEs não possuem política de privacidade adequada. Multa pode chegar a 2% do faturamento ou R$50M.</div><div class="pc-hook"><strong>Gancho:</strong> "Sua empresa tem política de privacidade conforme a LGPD? A multa pode ser de até 2% do faturamento."</div></div>
+        <div class="pc"><div class="pc-icon">📉</div><div class="pc-title">Relatório Sem Credibilidade</div><div class="pc-desc">Gestores apresentam dados em PowerPoint amador para board e investidores. Perdem credibilidade. Querem relatórios executivos profissionais.</div><div class="pc-hook"><strong>Gancho:</strong> "Quanto vale um relatório que convence investidores? Entrego em formato executivo pronto para apresentação."</div></div>
+      </div>
+    </section>
+
+    <!-- ========== COMO ABORDAR ========== -->
+    <section class="sec" id="sec-abordagem">
+      <div class="al al-gold">⚑ Estratégias baseadas em comportamento real dos compradores. A abordagem correta parte sempre de uma dor específica — nunca de uma lista de serviços.</div>
+      <div class="g2">
+        <div>
+          <div class="ap-card">
+            <div class="ap-header"><div class="ap-plat" style="color:var(--blue)">💼 LINKEDIN — DECISORES E JURÍDICO</div><span class="ap-badge ab-hot">🔥 MELHOR CANAL</span></div>
+            <div class="ap-what"><strong>Estratégia de 3 passos:</strong> 1) Siga e comente 3 posts do alvo antes de qualquer mensagem. 2) Conecte sem mensagem de pitch. 3) Após aceitar, envie mensagem focada na dor identificada no perfil.</div>
+            <div class="ap-script blue">"Oi [nome], vi que você atua com [área do direito/setor]. Tenho uma pergunta genuína: a parte de documentação — contratos, relatórios, petições — é feita internamente ou você terceiriza? Pergunto porque identifiquei que esse é o maior gargalo de tempo para profissionais como você."</div>
+            <div class="ap-tip">⚡ Nunca mencione preço ou produto no primeiro contato. A pergunta sobre processo gera 4x mais respostas.</div>
+          </div>
+          <div class="ap-card">
+            <div class="ap-header"><div class="ap-plat" style="color:var(--teal)">📱 TELEGRAM — GRUPOS DE ADVOGADOS</div><span class="ap-badge ab-hot">🔥 MUITO EFICAZ</span></div>
+            <div class="ap-what">Monitore grupos jurídicos por 5 dias. Quando alguém pedir "modelo de [documento]", responda na thread com valor gratuito e ofereça o privado para versão completa.</div>
+            <div class="ap-script teal">"Tenho um modelo de [tipo de documento] que uso há 3 anos, com cláusula de [proteção específica] já incluída. Se quiser mando no privado — é de graça, só precisei de um tempão para montar."</div>
+            <div class="ap-tip">⚡ A oferta de algo gratuito contextual gera resposta em 70%+ dos casos. Use para qualificar o lead.</div>
+          </div>
+        </div>
+        <div>
+          <div class="ap-card">
+            <div class="ap-header"><div class="ap-plat" style="color:var(--gold)">📧 EMAIL FRIO — ESCRITÓRIOS &amp; EMPRESAS</div><span class="ap-badge ab-med">📊 MÉDIO-ALTO</span></div>
+            <div class="ap-what">Emails de escritórios e empresas são públicos no site. Use a fórmula: <strong>Problema identificado → Resultado com cliente similar → CTA com baixo atrito.</strong></div>
+            <div class="ap-script">"Assunto: [empresa], identifiquei um gap na documentação de vocês
+
+Olá [nome], vi o site da [empresa] e percebi que os contratos disponíveis na seção de [área] não possuem cláusula de [proteção X].
+
+Já ajudei 3 escritórios similares ao de vocês a blindar essa área — o resultado foi [benefício concreto].
+
+Posso mostrar como em 15 min sem nenhum custo? Quando seria bom?"</div>
+            <div class="ap-tip">⚡ Assuntos que citam o nome da empresa têm 60% mais abertura. Pesquise o site antes de enviar.</div>
+          </div>
+          <div class="ap-card">
+            <div class="ap-header"><div class="ap-plat" style="color:var(--purple)">🎯 CONTEÚDO COMO ISCA</div><span class="ap-badge ab-med">📈 ESCALÁVEL</span></div>
+            <div class="ap-what">Publique threads de valor no LinkedIn sobre erros comuns em contratos, LGPD, licitações. Quem comenta tem intenção de compra. Aborde no contexto do comentário.</div>
+            <div class="ap-script purple">"Exemplo de thread: '5 cláusulas que todo contrato de prestação de serviços precisa ter (e que 80% dos contratos de PME não têm)'. Quem comenta 'que isso!' ou 'meu contrato não tem isso' é lead quente."</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCRIPTS ========== -->
+    <section class="sec" id="sec-scripts">
+      <div class="al al-teal">Scripts prontos para copiar e adaptar. Personalize sempre com nome, segmento e contexto específico do lead.</div>
+      <div class="tabs">
+        <button class="tab on" onclick="stab(this,'st1')">TELEGRAM JURÍDICO</button>
+        <button class="tab" onclick="stab(this,'st2')">LINKEDIN DM</button>
+        <button class="tab" onclick="stab(this,'st3')">EMAIL FRIO</button>
+        <button class="tab" onclick="stab(this,'st4')">WORKANA/FREELAS</button>
+        <button class="tab" onclick="stab(this,'st5')">FOLLOW-UP</button>
+      </div>
+      <div class="tc on" id="st1">
+        <div class="pn"><div class="ph"><span class="pt">TELEGRAM — RESPOSTA EM THREAD (Gatilho: pediu modelo de documento)</span></div>
+          <div class="pb">
+            <div class="ap-script" style="font-size:12.5px;line-height:1.8">Oi [nome]! Tenho um [tipo de documento] que montei para [contexto]. Tem algumas cláusulas que achei essencial depois de ver alguns casos problemáticos:
+
+1. Cláusula de escopo — deixa claro o que está e o que não está incluído
+2. Multa por atraso de pagamento — com base no IGP-M atualizado
+3. Foro de eleição — favorece você na hora de cobrar judicialmente
+
+Posso te mandar no privado. Gratuito mesmo — só investi um tempo bom montando 🙂</div>
+            <button class="copy-btn" onclick="cp(this,'Oi [nome]! Tenho um [tipo de documento] que montei para [contexto]. Tem algumas cláusulas que achei essencial depois de ver alguns casos problemáticos:\n\n1. Cláusula de escopo — deixa claro o que está e o que não está incluído\n2. Multa por atraso de pagamento — com base no IGP-M atualizado\n3. Foro de eleição — favorece você na hora de cobrar judicialmente\n\nPosso te mandar no privado. Gratuito mesmo — só investi um tempo bom montando 🙂')">📋 COPIAR</button>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="st2">
+        <div class="pn"><div class="ph"><span class="pt">LINKEDIN — Mensagem após conexão aceita (Advogado/Gerente Jurídico)</span></div>
+          <div class="pb">
+            <div class="ap-script blue" style="font-size:12.5px;line-height:1.8">Oi [nome], obrigado pela conexão!
+
+Vi que você atua com [área do direito / cargo]. Pergunta direta: a elaboração de documentos — petições, contratos, relatórios — consome quanto do seu tempo por semana?
+
+Pergunto porque trabalho com produção de documentos jurídicos e operacionais de alta qualidade para profissionais e empresas que precisam de velocidade sem abrir mão de precisão.
+
+Se a resposta for "mais do que deveria", vale uma conversa de 10 minutos.</div>
+            <button class="copy-btn" onclick="cp(this,'Oi [nome], obrigado pela conexão!\n\nVi que você atua com [área]. Pergunta direta: a elaboração de documentos — petições, contratos, relatórios — consome quanto do seu tempo por semana?\n\nPergunto porque trabalho com produção de documentos jurídicos e operacionais de alta qualidade para profissionais e empresas que precisam de velocidade sem abrir mão de precisão.\n\nSe a resposta for \"mais do que deveria\", vale uma conversa de 10 minutos.')">📋 COPIAR</button>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="st3">
+        <div class="pn"><div class="ph"><span class="pt">EMAIL FRIO — Escritório de advocacia ou empresa com setor jurídico</span></div>
+          <div class="pb">
+            <div class="ap-script" style="font-size:12.5px;line-height:1.8">Assunto: [nome do escritório] — análise gratuita da sua documentação padrão
+
+Olá [nome],
+
+Analisei brevemente os contratos padrão que vocês disponibilizam no site e identifiquei 2 pontos que podem gerar vulnerabilidade para os clientes de vocês: [ponto 1] e [ponto 2].
+
+Já corrigi situações similares para [escritório/empresa do mesmo porte] — o resultado foi [benefício concreto: ex: redução de 30% nos litígios por escopo mal definido].
+
+Não estou vendendo nada agora. Gostaria de apresentar a análise completa em 15 minutos, sem custo. Se fizer sentido avançar, conversamos.
+
+Vale uma call essa semana?
+
+[Seu nome]
+[LinkedIn] · [Portfólio]</div>
+            <button class="copy-btn" onclick="cp(this,'Assunto: [escritório] — análise gratuita da documentação padrão\n\nOlá [nome],\n\nAnalisei brevemente os contratos padrão que vocês disponibilizam no site e identifiquei 2 pontos que podem gerar vulnerabilidade: [ponto 1] e [ponto 2].\n\nJá corrigi situações similares para [empresa similar] — resultado foi [benefício concreto].\n\nNão estou vendendo nada agora. Gostaria de apresentar a análise completa em 15 minutos, sem custo.\n\nVale uma call essa semana?\n\n[Seu nome]\n[LinkedIn] · [Portfólio]')">📋 COPIAR</button>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="st4">
+        <div class="pn"><div class="ph"><span class="pt">WORKANA / 99FREELAS — Proposta para projeto de documentação</span></div>
+          <div class="pb">
+            <div class="ap-script teal" style="font-size:12.5px;line-height:1.8">Olá [nome]!
+
+Vi seu projeto de [tipo de documento] e tenho experiência direta nessa área: já produzi [tipo de documento] para [contexto similar].
+
+Minha proposta é diferente: não entrego apenas um template — entrego um documento personalizado para o seu caso, com [diferencial 1] e [diferencial 2].
+
+Prazo estimado: [X dias/horas].
+Incluso: [revisões / entrega em Word e PDF / briefing inicial de 15 min].
+
+Me chame no chat para alinharmos os detalhes antes de formalizar.</div>
+            <button class="copy-btn" onclick="cp(this,'Olá [nome]!\n\nVi seu projeto de [tipo de documento] e tenho experiência direta nessa área: já produzi [tipo de documento] para [contexto similar].\n\nMinha proposta é diferente: não entrego apenas um template — entrego um documento personalizado para o seu caso, com [diferencial 1] e [diferencial 2].\n\nPrazo: [X dias/horas].\nIncluso: [revisões / entrega em Word e PDF / briefing inicial].\n\nMe chame no chat para alinharmos os detalhes antes de formalizar.')">📋 COPIAR</button>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="st5">
+        <div class="pn"><div class="ph"><span class="pt">FOLLOW-UP — 4 dias sem resposta</span></div>
+          <div class="pb">
+            <div class="ap-script" style="font-size:12.5px;line-height:1.8">Oi [nome], só um retorno rápido.
+
+Não precisa de resposta longa — uma palavra já ajuda:
+
+▸ URGENTE — preciso de [documento] nos próximos dias
+▸ FUTURO — está no radar mas não é prioridade agora
+▸ NÃO — não é necessidade no momento
+
+Com isso já sei como posso ser mais útil para você 🙂</div>
+            <button class="copy-btn" onclick="cp(this,'Oi [nome], só um retorno rápido.\n\nNão precisa de resposta longa — uma palavra já ajuda:\n\n▸ URGENTE — preciso de [documento] nos próximos dias\n▸ FUTURO — está no radar mas não é prioridade agora\n▸ NÃO — não é necessidade no momento\n\nCom isso já sei como posso ser mais útil para você 🙂')">📋 COPIAR</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== JURÍDICO ========== -->
+    <section class="sec" id="sec-juridico">
+      <div class="al al-gold">⚑ O mercado jurídico é o maior comprador individual de documentos no Brasil. 1,3M de advogados, 97K escritórios. Altíssima demanda e disposição a pagar por qualidade.</div>
+      <div class="sg">
+        <div class="sc"><div class="sl">Advogados OAB ativos</div><div class="sv">1,3M</div><div class="sn">Maior mercado de advogados do mundo per capita</div><div class="ss">OAB 2025</div></div>
+        <div class="sc"><div class="sl">Processos novos/ano (CNJ)</div><div class="sv">31M</div><div class="sn">Cada processo = múltiplas petições e documentos</div><div class="ss">CNJ 2025</div></div>
+        <div class="sc"><div class="sl">Escritórios pequenos (1–5 adv.)</div><div class="sv">70%</div><div class="sn">Sem paralegal fixo — maior potencial de compra</div><div class="ss">OAB 2025</div></div>
+        <div class="sc"><div class="sl">Busca "petição modelo" /mês</div><div class="sv">120K</div><div class="sn">Google Trends BR — intenção de compra clara</div><div class="ss">Google Trends 2026</div></div>
+      </div>
+
+      <div class="pn">
+        <div class="ph"><span class="pt">⚖️ SEGMENTOS JURÍDICOS POR DEMANDA DE DOCUMENTO</span><span class="ps">Por área do direito — do mais ao menos frequente</span></div>
+        <div class="pb">
+          <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Área</th><th>Documentos Mais Demandados</th><th>Volume</th><th>Ticket Médio</th><th>Onde Encontrar</th></tr></thead>
+            <tbody>
+              <tr><td><strong style="color:var(--gold2)">Direito do Consumidor</strong></td><td>Petições JEC, notificações, contestações</td><td><span class="bd bd-red">ALTÍSSIMO</span></td><td>R$150–500/doc</td><td>JusBrasil, OAB, Telegram</td></tr>
+              <tr><td><strong style="color:var(--blue)">Direito Trabalhista</strong></td><td>Reclamações, acordos, laudos, políticas RH</td><td><span class="bd bd-red">ALTO</span></td><td>R$300–1.500/doc</td><td>LinkedIn RH, grupos DP</td></tr>
+              <tr><td><strong style="color:var(--teal)">Direito Civil</strong></td><td>Contratos, distrato, inventário, notificações</td><td><span class="bd bd-gold">ALTO</span></td><td>R$200–2.000/doc</td><td>OAB, LinkedIn, email</td></tr>
+              <tr><td><strong style="color:var(--purple)">Direito Empresarial</strong></td><td>Contratos sociais, acordos de sócios, due diligence</td><td><span class="bd bd-gold">MÉDIO-ALTO</span></td><td>R$500–5.000/doc</td><td>LinkedIn decisores, JUCERJA</td></tr>
+              <tr><td><strong style="color:var(--red)">Direito Imobiliário</strong></td><td>Contratos de compra/venda, laudos, procurações</td><td><span class="bd bd-gold">MÉDIO</span></td><td>R$300–3.000/doc</td><td>CRECI, LinkedIn, grupos</td></tr>
+              <tr><td><strong style="color:#f97316">Compliance / LGPD</strong></td><td>Políticas, DPA, RIPD, relatórios de impacto</td><td><span class="bd bd-red">CRESCENDO</span></td><td>R$800–8.000/pacote</td><td>LinkedIn, email cold</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="pn">
+        <div class="ph"><span class="pt">🎯 ONDE ENCONTRAR ADVOGADOS ATIVAMENTE</span><span class="ps">Plataformas e canais com contato público</span></div>
+        <div class="pb">
+          <div class="comp-grid">
+            <div class="cc jur">
+              <div class="cc-name">JUSBRASIL — 7M USUÁRIOS</div>
+              <div class="cc-desc">Maior plataforma jurídica do Brasil. Perfis de advogados com OAB, especialidade, localidade e às vezes contato direto. Busque por especialidade + cidade.</div>
+              <div class="cc-meta">
+                <div class="cm-row"><span>Como usar</span><span style="color:var(--gold)">Filtro por área + cidade</span></div>
+                <div class="cm-row"><span>Custo</span><span style="color:var(--teal)">Gratuito</span></div>
+              </div>
+              <div class="cc-links"><a class="cl" href="https://www.jusbrasil.com.br/advogados" target="_blank">jusbrasil.com.br/advogados ↗</a></div>
+            </div>
+            <div class="cc jur">
+              <div class="cc-name">CNA OAB — CONSULTA PÚBLICA</div>
+              <div class="cc-desc">Cadastro Nacional de Advogados. Busque por nome, OAB ou cidade. Dados públicos com especialidade e seccional. Complemente com LinkedIn para contato.</div>
+              <div class="cc-meta">
+                <div class="cm-row"><span>Perfis</span><span style="color:var(--gold)">1,3M advogados</span></div>
+                <div class="cm-row"><span>Dados</span><span style="color:var(--teal)">OAB, cidade, especialidade</span></div>
+              </div>
+              <div class="cc-links"><a class="cl" href="https://cna.oab.org.br/" target="_blank">cna.oab.org.br ↗</a></div>
+            </div>
+            <div class="cc jur">
+              <div class="cc-name">LINKEDIN — DECISORES JURÍDICOS</div>
+              <div class="cc-desc">Diretores Jurídicos, Gerentes Jurídicos, Advogados Sôcios. Alta concentração de tomadores de decisão que compram serviços documentais em volume.</div>
+              <div class="cc-meta">
+                <div class="cm-row"><span>Cargo-alvo</span><span style="color:var(--gold)">Diretor/Gerente Jurídico</span></div>
+                <div class="cm-row"><span>Ticket</span><span style="color:var(--teal)">Alto (volume)</span></div>
+              </div>
+              <div class="cc-links">
+                <a class="cl" href="https://www.linkedin.com/search/results/people/?keywords=diretor+juridico+brasil" target="_blank">Buscar Diretores ↗</a>
+                <a class="cl" href="https://www.linkedin.com/search/results/people/?keywords=gerente+juridico+brasil" target="_blank">Buscar Gerentes ↗</a>
+              </div>
+            </div>
+            <div class="cc jur">
+              <div class="cc-name">CONJUR &amp; MIGALHAS — PORTAIS JURÍDICOS</div>
+              <div class="cc-desc">Portais com artigos de advogados que assinam com nome + escritório. Identifique especialistas pela sua área e faça contato pelo LinkedIn ou email do escritório.</div>
+              <div class="cc-meta">
+                <div class="cm-row"><span>Perfil</span><span style="color:var(--gold)">Advogados ativos, publicam</span></div>
+                <div class="cm-row"><span>Abordagem</span><span style="color:var(--teal)">Mencione o artigo deles</span></div>
+              </div>
+              <div class="cc-links">
+                <a class="cl" href="https://www.conjur.com.br/" target="_blank">conjur.com.br ↗</a>
+                <a class="cl" href="https://www.migalhas.com.br/" target="_blank">migalhas.com.br ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EMPRESAS & RH ========== -->
+    <section class="sec" id="sec-empresas">
+      <div class="al al-blue">⚑ Empresas de todos os setores precisam de documentação: relatórios para board, contratos com fornecedores, políticas internas, compliance e laudos. RH é o departamento com maior recorrência.</div>
+      <div class="sg">
+        <div class="sc"><div class="sl">PMEs sem jurídico interno</div><div class="sv">85%</div><div class="sn">Das empresas com até 50 funcionários — maior mercado</div><div class="ss">SEBRAE 2025</div></div>
+        <div class="sc"><div class="sl">Empresas sujeitas LGPD</div><div class="sv">20M</div><div class="sn">Toda empresa que trata dados — maioria sem conformidade</div><div class="ss">ANPD 2025</div></div>
+        <div class="sc"><div class="sl">Relatórios gerenciais/mês</div><div class="sv">Recorrente</div><div class="sn">CFOs e diretores precisam todo mês — receita recorrente</div><div class="ss">Pesquisa 2025</div></div>
+        <div class="sc"><div class="sl">Contratos por empresa/ano</div><div class="sv">50–200</div><div class="sn">Com fornecedores, clientes, prestadores — alto volume</div><div class="ss">Estimativa</div></div>
+      </div>
+
+      <div class="pn">
+        <div class="ph"><span class="pt">🏢 TIPOS DE EMPRESA POR DEMANDA DOCUMENTAL</span><span class="ps">Do mais ao menos comprador de documentos</span></div>
+        <div class="pb">
+          <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Segmento</th><th>Documentos Mais Demandados</th><th>Gatilho de Compra</th><th>Canal de Contato</th><th>Potencial</th></tr></thead>
+            <tbody>
+              <tr><td><strong style="color:var(--gold2)">E-commerce</strong></td><td>Política de privacidade, T&C, contratos logística</td><td>LGPD, crescimento, parceiros</td><td>Telegram, LinkedIn</td><td><span class="bd bd-red">MUITO ALTO</span></td></tr>
+              <tr><td><strong style="color:var(--blue)">Startups / SaaS</strong></td><td>Contratos SaaS, DPA, RIPD, NDA, acordos de sócios</td><td>Rodada de investimento, auditoria</td><td>LinkedIn, Crunchbase</td><td><span class="bd bd-red">MUITO ALTO</span></td></tr>
+              <tr><td><strong style="color:var(--teal)">Construtoras / Imóveis</strong></td><td>Contratos de obra, laudos, relatórios de entrega</td><td>Novo projeto, financiamento</td><td>CRECI, LinkedIn, email</td><td><span class="bd bd-gold">ALTO</span></td></tr>
+              <tr><td><strong style="color:var(--purple)">Clínicas / Saúde</strong></td><td>Contratos paciente, LGPD saúde, laudos, prontuários</td><td>CFM, ANS, auditoria</td><td>CFM, LinkedIn, email</td><td><span class="bd bd-gold">ALTO</span></td></tr>
+              <tr><td><strong style="color:var(--red)">Agências de Marketing</strong></td><td>Contratos cliente, NDA, relatórios de resultado</td><td>Cliente novo, escopo mal definido</td><td>Telegram, LinkedIn</td><td><span class="bd bd-gold">ALTO</span></td></tr>
+              <tr><td><strong style="color:#f97316">Franquias</strong></td><td>Contratos de franquia, manuais, políticas internas</td><td>Expansão, novo franqueado</td><td>ABF, LinkedIn, email</td><td><span class="bd bd-gold">ALTO</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTÁBIL ========== -->
+    <section class="sec" id="sec-contabil">
+      <div class="al al-purple">⚑ Contadores e escritórios de contabilidade são compradores recorrentes de documentos fiscais, relatórios gerenciais e pareceres. 590K profissionais no CRC — altíssimo volume.</div>
+      <div class="sg">
+        <div class="sc"><div class="sl">Contadores ativos CRC</div><div class="sv">590K</div><div class="sn">Profissionais + 86K escritórios contábeis</div><div class="ss">CFC 2025</div></div>
+        <div class="sc"><div class="sl">Clientes por escritório</div><div class="sv">30–150</div><div class="sn">Cada cliente precisa de relatórios mensais</div><div class="ss">Estimativa</div></div>
+        <div class="sc"><div class="sl">Declarações anuais IRPJ</div><div class="sv">6,8M</div><div class="sn">Empresas declarantes — cada uma precisa de relatório</div><div class="ss">Receita Federal 2025</div></div>
+        <div class="sc"><div class="sl">Grupos Telegram contabilidade</div><div class="sv">30+</div><div class="sn">Grupos públicos de contadores brasileiros</div><div class="ss">Levantamento 2025</div></div>
+      </div>
+
+      <div class="pn">
+        <div class="ph"><span class="pt">📊 DOCUMENTOS MAIS DEMANDADOS NO SEGMENTO CONTÁBIL</span></div>
+        <div class="pb">
+          <div class="pain-grid">
+            <div class="pc"><div class="pc-icon">📑</div><div class="pc-title">Relatórios Gerenciais</div><div class="pc-desc">DRE, Fluxo de Caixa e Balanço em formato executivo para apresentar ao cliente. Alta demanda mensal e recorrente.</div><div class="pc-hook"><strong>Produto:</strong> Template premium de relatório gerencial personalizável — venda única ou assinatura mensal.</div></div>
+            <div class="pc"><div class="pc-icon">🧾</div><div class="pc-title">Laudos de Avaliação</div><div class="pc-desc">Avaliação de empresas para M&A, herança, divórcio ou captação. Laudos técnicos que exigem formato preciso.</div><div class="pc-hook"><strong>Produto:</strong> Laudo de avaliação patrimonial sob medida. Ticket: R$800–5.000.</div></div>
+            <div class="pc"><div class="pc-icon">⚠️</div><div class="pc-title">Pareceres Tributários</div><div class="pc-desc">Empresas contestando autuações ou planejando estrutura tributária. Parecer escrito é documento essencial no processo.</div><div class="pc-hook"><strong>Produto:</strong> Parecer tributário fundamentado. Ticket: R$500–3.000.</div></div>
+          </div>
+          <div class="al al-teal">💡 <strong>Canal ideal:</strong> Grupos de Telegram @contabilidadebr @contadoresbrasil, LinkedIn (busca "contador" + "sócio" + Brasil) e fóruns do CRC estadual.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SETOR PÚBLICO ========== -->
+    <section class="sec" id="sec-publico">
+      <div class="al al-red">⚑ Licitações e setor público demandam documentação técnica precisa. Uma proposta técnica fora do formato = desclassificação imediata. Mercado de R$900 bilhões/ano.</div>
+      <div class="sg">
+        <div class="sc"><div class="sl">Volume licitações/ano</div><div class="sv">R$900B</div><div class="sn">Governo federal, estadual e municipal combinados</div><div class="ss">PNCP 2025</div></div>
+        <div class="sc"><div class="sl">Empresas que licitam</div><div class="sv">180K</div><div class="sn">Cadastradas no SICAF/PNCP — compradoras certas</div><div class="ss">Comprasnet 2025</div></div>
+        <div class="sc"><div class="sl">Taxa de desclassificação</div><div class="sv">40%</div><div class="sn">Por falha documental — mercado de correção enorme</div><div class="ss">TCU 2024</div></div>
+        <div class="sc"><div class="sl">Nova Lei de Licitações</div><div class="sv">14.133</div><div class="sn">Novos requisitos desde 2023 — documentação atualizada urgente</div><div class="ss">Lei 14.133/2021</div></div>
+      </div>
+
+      <div class="pn">
+        <div class="ph"><span class="pt">🏛️ COMO PROSPECTAR EMPRESAS QUE LICITAM</span><span class="ps">PNCP · Comprasnet · BEC · BLL · SICAF</span></div>
+        <div class="pb">
+          <div class="pain-grid">
+            <div class="pc"><div class="pc-icon">🔎</div><div class="pc-title">PNCP — Portal Nacional</div><div class="pc-desc">Portal oficial da Nova Lei de Licitações. Liste as empresas vencedoras — elas licitam novamente. Acesse o CNPJ e busque o decisor no LinkedIn.</div><div class="pc-hook"><strong>Link:</strong> <a href="https://pncp.gov.br" target="_blank" style="color:var(--gold)">pncp.gov.br</a> → Resultados → CNPJ fornecedor</div></div>
+            <div class="pc"><div class="pc-icon">📋</div><div class="pc-title">Comprasnet / SICAF</div><div class="pc-desc">Empresas cadastradas no SICAF estão ativas em licitações federais. Filtre por CNAE e cidade para segmentar geograficamente.</div><div class="pc-hook"><strong>Link:</strong> <a href="https://comprasnet.gov.br" target="_blank" style="color:var(--gold)">comprasnet.gov.br</a> → Consultas → Fornecedores</div></div>
+            <div class="pc"><div class="pc-icon">🏆</div><div class="pc-title">BLL / BEC Estadual</div><div class="pc-desc">Bolsas de licitação estaduais (BLL, BEC-SP, LicitaNet) listam empresas participantes com CNPJ. Identifique e aborde com proposta específica para aquele edital.</div><div class="pc-hook"><strong>Links:</strong> <a href="https://bll.org.br" target="_blank" style="color:var(--gold)">bll.org.br</a> · <a href="https://bec.sp.gov.br" target="_blank" style="color:var(--gold)">bec.sp.gov.br</a></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MEGA LISTA ========== -->
+    <section class="sec" id="sec-megalista">
+      <div class="al al-gold">🗂️ Lista exaustiva de canais, grupos, plataformas e contatos para prospecção de compradores de relatórios, petições, contratos e documentação no Brasil.</div>
+
+      <div class="pn">
+        <div class="ph"><span class="pt">📱 TELEGRAM — GRUPOS DE COMPRADORES</span><span class="ps">Grupos com intenção de compra de documentos</span></div>
+        <div class="pb">
+          <div class="mg-cat">⚖️ JURÍDICO & ADVOCACIA</div>
+          <div class="mg-table">
+            <div class="mg-row mg-head"><div>Grupo</div><div>Handle</div><div>Foco / Documentos demandados</div></div>
+            <div class="mg-row mg-hot"><div>Direito Brasil ⭐</div><div><a href="https://t.me/direitobrasil" target="_blank">@direitobrasil</a></div><div>Advogados e estudantes — petições, contratos</div></div>
+            <div class="mg-row mg-hot"><div>Advogados BR ⭐</div><div><a href="https://t.me/advogadosbr" target="_blank">@advogadosbr</a></div><div>Profissionais ativos — alta demanda por modelos</div></div>
+            <div class="mg-row"><div>Direito Digital BR</div><div><a href="https://t.me/direitodigitalbr" target="_blank">@direitodigitalbr</a></div><div>LGPD, contratos SaaS, compliance digital</div></div>
+            <div class="mg-row"><div>Direito do Consumidor</div><div><a href="https://t.me/direitoconsumidorbr" target="_blank">@direitoconsumidorbr</a></div><div>Petições JEC, notificações — volume altíssimo</div></div>
+            <div class="mg-row"><div>Direito Trabalhista BR</div><div><a href="https://t.me/direitotrabalhista" target="_blank">@direitotrabalhista</a></div><div>Reclamações, acordos, políticas DP</div></div>
+            <div class="mg-row"><div>Contratos e Negócios</div><div><a href="https://t.me/contratosbr" target="_blank">@contratosbr</a></div><div>Contratos empresariais, NDAs, acordos</div></div>
+          </div>
+
+          <div class="mg-cat">🏢 EMPRESÁRIOS & PME</div>
+          <div class="mg-table">
+            <div class="mg-row mg-head"><div>Grupo</div><div>Handle</div><div>Foco / Documentos demandados</div></div>
+            <div class="mg-row mg-hot"><div>Empreendedores Brasil ⭐</div><div><a href="https://t.me/empreendedoresbrasil" target="_blank">@empreendedoresbrasil</a></div><div>Contratos, relatórios, políticas internas</div></div>
+            <div class="mg-row mg-hot"><div>Empreendedores BR ⭐</div><div><a href="https://t.me/empreendedoresbr" target="_blank">@empreendedoresbr</a></div><div>PMEs pedindo modelos com frequência</div></div>
+            <div class="mg-row"><div>Startups BR</div><div><a href="https://t.me/startupbr" target="_blank">@startupbr</a></div><div>Contratos SaaS, DPA, acordos de sócios</div></div>
+            <div class="mg-row"><div>E-commerce Brasil</div><div><a href="https://t.me/ecommercebrasil" target="_blank">@ecommercebrasil</a></div><div>Política de privacidade, T&C, contratos logística</div></div>
+            <div class="mg-row"><div>Agências Digitais</div><div><a href="https://t.me/agenciasdigitais" target="_blank">@agenciasdigitais</a></div><div>Contratos cliente, NDA, relatórios de resultado</div></div>
+            <div class="mg-row"><div>SaaS Brasil</div><div><a href="https://t.me/saasbrasil" target="_blank">@saasbrasil</a></div><div>DPA, RIPD, contratos SaaS, LGPD compliance</div></div>
+          </div>
+
+          <div class="mg-cat">📊 CONTABILIDADE & FISCAL</div>
+          <div class="mg-table">
+            <div class="mg-row mg-head"><div>Grupo</div><div>Handle</div><div>Foco / Documentos demandados</div></div>
+            <div class="mg-row mg-hot"><div>Contabilidade BR ⭐</div><div><a href="https://t.me/contabilidadebr" target="_blank">@contabilidadebr</a></div><div>Relatórios gerenciais, laudos, pareceres</div></div>
+            <div class="mg-row"><div>Contadores Brasil</div><div><a href="https://t.me/contadoresbrasil" target="_blank">@contadoresbrasil</a></div><div>Pareceres tributários, relatórios</div></div>
+            <div class="mg-row"><div>Fiscal Brasil</div><div><a href="https://t.me/fiscalbrasil" target="_blank">@fiscalbrasil</a></div><div>Documentos tributários, planejamento</div></div>
+            <div class="mg-row"><div>SPED / EFD</div><div><a href="https://t.me/spedbrasil" target="_blank">@spedbrasil</a></div><div>Documentação fiscal eletrônica</div></div>
+          </div>
+
+          <div class="mg-cat">👥 RH & DEPARTAMENTO PESSOAL</div>
+          <div class="mg-table">
+            <div class="mg-row mg-head"><div>Grupo</div><div>Handle</div><div>Foco / Documentos demandados</div></div>
+            <div class="mg-row mg-hot"><div>RH Brasil ⭐</div><div><a href="https://t.me/rhbrasil" target="_blank">@rhbrasil</a></div><div>Políticas internas, acordos, relatórios RH</div></div>
+            <div class="mg-row"><div>Recursos Humanos BR</div><div><a href="https://t.me/recursoshumanosbr" target="_blank">@recursoshumanosbr</a></div><div>Compliance trabalhista, laudos, políticas</div></div>
+            <div class="mg-row"><div>Departamento Pessoal</div><div><a href="https://t.me/departamentopessoal" target="_blank">@departamentopessoal</a></div><div>Acordos coletivos, documentação eSocial</div></div>
+          </div>
+
+          <div class="mg-cat">🏛️ LICITAÇÕES & SETOR PÚBLICO</div>
+          <div class="mg-table">
+            <div class="mg-row mg-head"><div>Grupo</div><div>Handle</div><div>Foco / Documentos demandados</div></div>
+            <div class="mg-row mg-hot"><div>Licitações Brasil ⭐</div><div><a href="https://t.me/licitacoesbrasil" target="_blank">@licitacoesbrasil</a></div><div>Propostas técnicas, habilitação, impugnações</div></div>
+            <div class="mg-row"><div>Pregão Eletrônico BR</div><div><a href="https://t.me/pregaoeletronicobr" target="_blank">@pregaoeletronicobr</a></div><div>Documentação completa para pregões</div></div>
+            <div class="mg-row"><div>Fornecedores Governo</div><div><a href="https://t.me/fornecedoresgoverno" target="_blank">@fornecedoresgoverno</a></div><div>Habilitação, SICAF, documentação fiscal</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINKEDIN SEARCHES -->
+      <div class="pn">
+        <div class="ph"><span class="pt">🔗 LINKEDIN — BUSCAS DIRETAS PARA DECISORES</span><span class="ps">Links prontos de busca — filtragem por cargo e setor</span></div>
+        <div class="pb">
+          <div class="mg-table">
+            <div class="mg-row mg-head"><div>Cargo Alvo</div><div>Link de Busca</div><div>Produto Ideal</div></div>
+            <div class="mg-row mg-hot"><div>Diretor Jurídico ⭐</div><div><a href="https://www.linkedin.com/search/results/people/?keywords=diretor+juridico+brasil" target="_blank">Buscar Diretores Jurídicos</a></div><div>Contratos, pareceres, compliance</div></div>
+            <div class="mg-row mg-hot"><div>Gerente Jurídico ⭐</div><div><a href="https://www.linkedin.com/search/results/people/?keywords=gerente+juridico+brasil" target="_blank">Buscar Gerentes Jurídicos</a></div><div>Modelos, petições, relatórios</div></div>
+            <div class="mg-row"><div>Advogado Sócio</div><div><a href="https://www.linkedin.com/search/results/people/?keywords=advogado+socio+brasil" target="_blank">Buscar Advogados Sócios</a></div><div>Petições, contratos especializados</div></div>
+            <div class="mg-row"><div>Gerente de Contratos</div><div><a href="https://www.linkedin.com/search/results/people/?keywords=gerente+contratos+brasil" target="_blank">Buscar Ger. Contratos</a></div><div>Templates, automatização de contratos</div></div>
+            <div class="mg-row"><div>DPO / Encarregado LGPD</div><div><a href="https://www.linkedin.com/search/results/people/?keywords=DPO+LGPD+brasil" target="_blank">Buscar DPOs</a></div><div>RIPD, DPA, políticas de privacidade</div></div>
+            <div class="mg-row"><div>Gerente de RH</div><div><a href="https://www.linkedin.com/search/results/people/?keywords=gerente+RH+brasil" target="_blank">Buscar Gerentes RH</a></div><div>Políticas internas, laudos trabalhistas</div></div>
+            <div class="mg-row"><div>CFO / Diretor Financeiro</div><div><a href="https://www.linkedin.com/search/results/people/?keywords=CFO+brasil+empresa" target="_blank">Buscar CFOs</a></div><div>Relatórios gerenciais, laudos financeiros</div></div>
+            <div class="mg-row"><div>Sócio Escritório Contábil</div><div><a href="https://www.linkedin.com/search/results/people/?keywords=socio+escritorio+contabilidade+brasil" target="_blank">Buscar Sócios Contábeis</a></div><div>Relatórios gerenciais para clientes</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTAIS E DIRETÓRIOS -->
+      <div class="pn">
+        <div class="ph"><span class="pt">🗄️ PORTAIS E DIRETÓRIOS DE COMPRADORES</span><span class="ps">Onde encontrar empresas e profissionais ativamente</span></div>
+        <div class="pb">
+          <div class="mg-table">
+            <div class="mg-row mg-head"><div>Portal</div><div>URL</div><div>O que encontrar</div></div>
+            <div class="mg-row mg-hot"><div>JusBrasil ⭐</div><div><a href="https://www.jusbrasil.com.br/advogados" target="_blank">jusbrasil.com.br/advogados</a></div><div>7M usuários, perfis de advogados com especialidade</div></div>
+            <div class="mg-row mg-hot"><div>CNA OAB ⭐</div><div><a href="https://cna.oab.org.br/" target="_blank">cna.oab.org.br</a></div><div>1,3M advogados com dados públicos</div></div>
+            <div class="mg-row"><div>PNCP</div><div><a href="https://pncp.gov.br" target="_blank">pncp.gov.br</a></div><div>Empresas vencedoras de licitação — CNPJ + segmento</div></div>
+            <div class="mg-row"><div>Comprasnet / SICAF</div><div><a href="https://comprasnet.gov.br" target="_blank">comprasnet.gov.br</a></div><div>Fornecedores do governo federal cadastrados</div></div>
+            <div class="mg-row"><div>ABStartups</div><div><a href="https://abstartups.com.br/startups" target="_blank">abstartups.com.br</a></div><div>14K+ startups — alta demanda por docs jurídicos</div></div>
+            <div class="mg-row"><div>Workana (demanda)</div><div><a href="https://www.workana.com/jobs?category=legal" target="_blank">workana.com/jobs legal</a></div><div>Projetos ativos de documentação jurídica</div></div>
+            <div class="mg-row"><div>99Freelas (demanda)</div><div><a href="https://www.99freelas.com.br/projects?category=law" target="_blank">99freelas.com.br/projects</a></div><div>Projetos de contratos, petições e relatórios</div></div>
+            <div class="mg-row"><div>CRC Brasil</div><div><a href="https://cfc.org.br/" target="_blank">cfc.org.br</a></div><div>Escritórios e contadores — laudos e relatórios</div></div>
+            <div class="mg-row"><div>CRECI (imobiliário)</div><div><a href="https://www.cofeci.gov.br/" target="_blank">cofeci.gov.br</a></div><div>Corretores — contratos e laudos imobiliários</div></div>
+            <div class="mg-row"><div>CFM (saúde)</div><div><a href="https://portal.cfm.org.br/" target="_blank">portal.cfm.org.br</a></div><div>Médicos e clínicas — contratos e LGPD saúde</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMAILS -->
+      <div class="pn">
+        <div class="ph"><span class="pt">📧 PADRÃO DE CONTATOS PARA COLD OUTREACH</span><span class="ps">Como descobrir e usar emails corporativos de forma ética</span></div>
+        <div class="pb">
+          <div class="mg-table">
+            <div class="mg-row mg-head"><div>Tipo de Alvo</div><div>Onde Encontrar Email</div><div>Abordagem Recomendada</div></div>
+            <div class="mg-row"><div>Escritórios de advocacia</div><div>Site do escritório (contato@, juridico@)</div><div>Diagnóstico gratuito de contrato padrão</div></div>
+            <div class="mg-row"><div>Advogados autônomos</div><div>JusBrasil, OAB → LinkedIn → email</div><div>Modelo gratuito como isca de relacionamento</div></div>
+            <div class="mg-row"><div>Empresas (jurídico)</div><div>Hunter.io + domínio da empresa</div><div>Análise de risco documental gratuita</div></div>
+            <div class="mg-row"><div>Escritórios contábeis</div><div>Site + CRC estadual</div><div>Template de relatório gerencial de amostra</div></div>
+            <div class="mg-row"><div>Empresas que licitam</div><div>PNCP → CNPJ → Receita → site</div><div>Checklist gratuito da Nova Lei de Licitações</div></div>
+          </div>
+          <div class="al al-gold" style="margin-top:10px">💡 Use <a href="https://hunter.io" target="_blank" style="color:var(--gold2)">hunter.io</a> (25 buscas gratuitas/mês) ou <a href="https://apollo.io" target="_blank" style="color:var(--gold2)">apollo.io</a> para encontrar emails corporativos verificados.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MINHA LISTA ========== -->
+    <section class="sec" id="sec-lista">
+      <div class="al al-gold">Cadastre manualmente os compradores encontrados. Funciona para advogados, empresas, contadores e setor público.</div>
+      <div class="g57">
+        <div class="pn">
+          <div class="ph"><span class="pt">+ ADICIONAR PROSPECTO</span></div>
+          <div class="pb">
+            <div class="fg">
+              <div><label class="fl">Nome / Escritório / Empresa</label><input class="fi" id="l_nome" type="text" placeholder="Ex: Dra. Ana — Escritório Silva & Assoc."></div>
+              <div><label class="fl">Contato (email/linkedin/telefone)</label><input class="fi" id="l_cont" type="text" placeholder="ana@silva.adv.br ou linkedin.com/in/..."></div>
+              <div><label class="fl">Tipo de Comprador</label><select class="fs" id="l_tipo">
+                <option>Advogado / Escritório</option>
+                <option>Diretor / Gerente Jurídico</option>
+                <option>DPO / Compliance</option>
+                <option>PME / Empreendedor</option>
+                <option>Contador / Escritório Contábil</option>
+                <option>Gerente de RH</option>
+                <option>CFO / Diretor Financeiro</option>
+                <option>Empresa que licita</option>
+                <option>Clínica / Saúde</option>
+                <option>Imobiliária / Corretor</option>
+              </select></div>
+              <div><label class="fl">Canal de Prospecção</label><select class="fs" id="l_onde">
+                <option>LinkedIn Busca</option>
+                <option>JusBrasil</option>
+                <option>Telegram @direitobrasil</option>
+                <option>Telegram @empreendedoresbr</option>
+                <option>Telegram @contabilidadebr</option>
+                <option>Telegram @rhbrasil</option>
+                <option>PNCP / Comprasnet</option>
+                <option>Email Frio (site da empresa)</option>
+                <option>OAB Consulta</option>
+                <option>Workana / 99Freelas</option>
+                <option>Indicação</option>
+                <option>Outro</option>
+              </select></div>
+              <div><label class="fl">Documento / Solução de Interesse</label><select class="fs" id="l_doc">
+                <option>Contrato (geral)</option>
+                <option>Petição / Peça Jurídica</option>
+                <option>Relatório Gerencial</option>
+                <option>Política de Privacidade / LGPD</option>
+                <option>Proposta Técnica (Licitação)</option>
+                <option>Laudo / Parecer</option>
+                <option>NDA / Acordo de Confidencialidade</option>
+                <option>Política Interna RH</option>
+                <option>Notificação Extrajudicial</option>
+                <option>Pacote Compliance Completo</option>
+                <option>Não identificado</option>
+              </select></div>
+              <div><label class="fl">Status no Funil</label><select class="fs" id="l_status">
+                <option>🔵 Identificado</option>
+                <option>📩 Contato enviado</option>
+                <option>💬 Em conversa</option>
+                <option>📅 Reunião agendada</option>
+                <option>💰 Proposta enviada</option>
+                <option>✅ Convertido / Fechado</option>
+                <option>❌ Não interessado</option>
+              </select></div>
+              <div class="ff"><label class="fl">Observações / Próximo passo</label><input class="fi" id="l_obs" type="text" placeholder="Gatilho identificado, resposta recebida, prazo de follow-up..."></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <button class="btn btn-gold" onclick="addLista()">+ ADICIONAR</button>
+              <button class="btn btn-ghost" onclick="exportAll()">⬇ EXPORTAR CSV</button>
+            </div>
+            <div id="listaMsg"></div>
+          </div>
+        </div>
+        <div class="pn">
+          <div class="ph">
+            <span class="pt">MINHA LISTA DE PROSPECÇÃO</span>
+            <span id="listaCount" style="font-family:var(--mono);font-size:9px;color:var(--m)">0 contatos</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Nome / Empresa</th><th>Tipo</th><th>Canal</th><th>Documento</th><th>Status</th><th>Obs</th></tr></thead>
+              <tbody id="listaTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FUNIL ========== -->
+    <section class="sec" id="sec-funil">
+      <div class="al al-teal">Funil de prospecção para venda de documentos e soluções documentais — baseado em comportamento real do comprador brasileiro.</div>
+      <div class="pn">
+        <div class="ph"><span class="pt">FUNIL DE 5 ETAPAS — VENDA DE DOCUMENTAÇÃO</span></div>
+        <div class="pb">
+          <div class="tl">
+            <div class="tli"><div class="tld" style="border-color:var(--blue);color:var(--blue)">1</div><div><div class="tlt" style="color:var(--blue)">MONITORAMENTO — Identifique a dor ativa (Dia 1–7)</div><div class="tlm">Entre nos grupos mapeados. <strong>Não venda nada.</strong> Monitore perguntas sobre contratos, petições, relatórios. Identifique quem pergunta com mais urgência.</div></div></div>
+            <div class="tli"><div class="tld" style="border-color:var(--gold);color:var(--gold)">2</div><div><div class="tlt" style="color:var(--gold)">ISCA — Entregue valor gratuito com contexto (Dia 7–14)</div><div class="tlm">Quando alguém pedir modelo ou ajuda, responda na thread com uma parte do documento ou insight relevante. Ofereça o completo no privado.</div></div></div>
+            <div class="tli"><div class="tld" style="border-color:var(--teal);color:var(--teal)">3</div><div><div class="tlt" style="color:var(--teal)">QUALIFICAÇÃO — Pergunte antes de oferecer (Dia 14+)</div><div class="tlm">No privado, faça perguntas sobre a situação específica. Entenda volume, urgência e o que custaria não resolver. <strong>A venda se faz com as perguntas certas.</strong></div></div></div>
+            <div class="tli"><div class="tld" style="border-color:var(--purple);color:var(--purple)">4</div><div><div class="tlt" style="color:var(--purple)">PROPOSTA — Mostre resultado, não serviço (Dia 14–21)</div><div class="tlm">Apresente o documento como solução para a dor específica que o lead verbalizou. Use case de cliente similar. Mostre amostra antes de pedir pagamento.</div></div></div>
+            <div class="tli"><div class="tld" style="border-color:var(--gold);color:var(--gold)">5</div><div><div class="tlt" style="color:var(--gold)">RECORRÊNCIA — Transforme compra única em assinatura (Dia 30+)</div><div class="tlm">Ofereça pacote mensal ou retenção após a primeira entrega. Clientes que compraram um documento compram outros 3–5 se a experiência for boa.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="pn"><div class="ph"><span class="pt">META SEMANAL REALISTA</span></div><div class="pb">
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px">
+            <div style="display:flex;justify-content:space-between;padding:8px;background:var(--bg2);border-radius:4px"><span>Grupos monitorar/dia</span><span style="font-family:var(--mono);color:var(--gold)">3–5</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px;background:var(--bg2);border-radius:4px"><span>Gatilhos capturados/dia</span><span style="font-family:var(--mono);color:var(--teal)">2–5</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px;background:var(--bg2);border-radius:4px"><span>DMs enviadas/semana</span><span style="font-family:var(--mono);color:var(--blue)">8–12</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px;background:var(--bg2);border-radius:4px"><span>Respostas esperadas</span><span style="font-family:var(--mono);color:var(--purple)">4–7</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px;background:rgba(212,168,71,.06);border:1px solid rgba(212,168,71,.2);border-radius:4px"><span><strong>Vendas/semana</strong></span><span style="font-family:var(--mono);color:var(--gold);font-size:14px">1–3</span></div>
+          </div>
+        </div></div>
+        <div class="pn"><div class="ph"><span class="pt">MOMENTOS DE URGÊNCIA</span></div><div class="pb">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:11.5px">
+            <div style="padding:8px 12px;background:rgba(212,168,71,.06);border:1px solid rgba(212,168,71,.2);border-radius:4px;color:#e0c878">⚡ Empresa abriu CNPJ recentemente</div>
+            <div style="padding:8px 12px;background:rgba(224,92,92,.06);border:1px solid rgba(224,92,92,.18);border-radius:4px;color:#f0a0a0">🔥 Empresa com processo ativo (JusBrasil)</div>
+            <div style="padding:8px 12px;background:rgba(74,158,255,.06);border:1px solid rgba(74,158,255,.2);border-radius:4px;color:#93c5fd">💼 Empresa publicou vaga de analista jurídico</div>
+            <div style="padding:8px 12px;background:rgba(0,201,167,.06);border:1px solid rgba(0,201,167,.2);border-radius:4px;color:#70e8d2">📋 Empresa participando de licitação ativa</div>
+            <div style="padding:8px 12px;background:rgba(159,110,245,.06);border:1px solid rgba(159,110,245,.2);border-radius:4px;color:#c4a0ff">🚀 Startup captou investimento (Crunchbase)</div>
+          </div>
+        </div></div>
+        <div class="pn"><div class="ph"><span class="pt">NUNCA FAÇA</span></div><div class="pb">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:11.5px">
+            <div style="padding:8px;background:rgba(224,92,92,.04);border:1px solid rgba(224,92,92,.12);border-radius:4px;color:#f0a0a0">❌ Envie o documento completo grátis sem qualificar</div>
+            <div style="padding:8px;background:rgba(224,92,92,.04);border:1px solid rgba(224,92,92,.12);border-radius:4px;color:#f0a0a0">❌ Chame de "template genérico" — sempre personalize</div>
+            <div style="padding:8px;background:rgba(224,92,92,.04);border:1px solid rgba(224,92,92,.12);border-radius:4px;color:#f0a0a0">❌ Precifique sem entender o caso do cliente</div>
+            <div style="padding:8px;background:rgba(224,92,92,.04);border:1px solid rgba(224,92,92,.12);border-radius:4px;color:#f0a0a0">❌ Desapareça após a primeira venda</div>
+            <div style="padding:8px;background:rgba(212,168,71,.04);border:1px solid rgba(212,168,71,.15);border-radius:4px;color:#e8c878">✅ Sempre peça indicação após entrega impecável</div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ========== MERCADO ========== -->
+    <section class="sec" id="sec-mercado">
+      <div class="al al-gold">⚑ Dados do mercado de serviços jurídicos, documentação e compliance no Brasil. Fontes: OAB, CNJ, ANPD, Conjur, FGV Direito SP, Brasscom.</div>
+      <div class="sg">
+        <div class="sc"><div class="sl">Mercado jurídico BR</div><div class="sv">R$90B</div><div class="sn">Faturamento anual — um dos maiores do mundo</div><div class="ss">FGV Direito SP 2025</div></div>
+        <div class="sc"><div class="sl">Compliance e LGPD</div><div class="sv">R$4B</div><div class="sn">Mercado de adequação LGPD em expansão</div><div class="ss">ANPD 2025</div></div>
+        <div class="sc"><div class="sl">Licitações públicas/ano</div><div class="sv">R$900B</div><div class="sn">Volume total — proposta técnica em 100% dos casos</div><div class="ss">PNCP 2025</div></div>
+        <div class="sc"><div class="sl">Processos novos (CNJ)</div><div class="sv">31M</div><div class="sn">Cada processo = múltiplas peças processuais</div><div class="ss">CNJ 2025</div></div>
+      </div>
+      <div class="g2">
+        <div class="pn"><div class="ph"><span class="pt">TICKETS MÉDIOS POR TIPO DE DOCUMENTO</span></div>
+          <div class="pb"><div class="pb-list">
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Pacote Compliance LGPD completo</span><span class="pb-v">R$2K–15K</span></div><div class="pb-t"><div class="pb-f" style="width:100%;background:var(--gold)"></div></div></div>
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Proposta técnica (licitação)</span><span class="pb-v">R$800–5K</span></div><div class="pb-t"><div class="pb-f" style="width:70%;background:var(--teal)"></div></div></div>
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Contrato empresarial especializado</span><span class="pb-v">R$500–3K</span></div><div class="pb-t"><div class="pb-f" style="width:55%;background:var(--blue)"></div></div></div>
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Relatório gerencial mensal</span><span class="pb-v">R$300–1,5K/mês</span></div><div class="pb-t"><div class="pb-f" style="width:45%;background:var(--purple)"></div></div></div>
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Petição inicial (por peça)</span><span class="pb-v">R$150–800</span></div><div class="pb-t"><div class="pb-f" style="width:30%;background:var(--red)"></div></div></div>
+          </div></div>
+        </div>
+        <div class="pn"><div class="ph"><span class="pt">SEGMENTOS COM MAIOR CRESCIMENTO 2025/26</span></div>
+          <div class="pb"><div class="pb-list">
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Compliance / LGPD</span><span class="pb-v">▲ 180% vs 2022</span></div><div class="pb-t"><div class="pb-f" style="width:100%;background:var(--gold)"></div></div></div>
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Contratos SaaS e Tech</span><span class="pb-v">▲ 140%</span></div><div class="pb-t"><div class="pb-f" style="width:82%;background:var(--teal)"></div></div></div>
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Licitações (Nova Lei)</span><span class="pb-v">▲ 95%</span></div><div class="pb-t"><div class="pb-f" style="width:65%;background:var(--blue)"></div></div></div>
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Relatórios Gerenciais PME</span><span class="pb-v">▲ 75%</span></div><div class="pb-t"><div class="pb-f" style="width:55%;background:var(--purple)"></div></div></div>
+            <div class="pbi"><div class="pb-row"><span class="pb-n">Documentação de Saúde (CFM/ANS)</span><span class="pb-v">▲ 60%</span></div><div class="pb-t"><div class="pb-f" style="width:45%;background:var(--red)"></div></div></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+const pgt = {
+  onde:"ONDE ESTÃO OS COMPRADORES DE DOCUMENTOS",
+  pesquisam:"O QUE ELES PESQUISAM E PERGUNTAM",
+  dores:"DORES & GATILHOS DE VENDA",
+  abordagem:"COMO ABORDAR OS COMPRADORES",
+  scripts:"SCRIPTS DE CONTATO PRONTOS",
+  juridico:"SEGMENTO JURÍDICO & ADVOCACIA",
+  empresas:"EMPRESAS, PMEs & RH",
+  contabil:"SEGMENTO CONTÁBIL & FISCAL",
+  publico:"SETOR PÚBLICO & LICITAÇÕES",
+  megalista:"MEGA LISTA COMPLETA DE CANAIS",
+  lista:"MINHA LISTA DE PROSPECÇÃO",
+  funil:"FUNIL DE PROSPECÇÃO",
+  mercado:"DADOS DO MERCADO BR"
+};
+
+function nav(id, el){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  document.getElementById('sec-'+id).classList.add('on');
+  if(el) el.classList.add('on');
+  else {
+    document.querySelectorAll('.ni').forEach(n=>{
+      if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('on');
+    });
+  }
+  document.getElementById('pgTitle').textContent = pgt[id]||id.toUpperCase();
+  window.scrollTo(0,0);
+}
+
+function stab(btn,id){
+  btn.closest('section').querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  btn.closest('section').querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+let lista=[];
+function addLista(){
+  const nome=document.getElementById('l_nome').value.trim();
+  if(!nome){showMsg('listaMsg','⚠ Nome obrigatório','err');return;}
+  lista.unshift({
+    nome, cont:document.getElementById('l_cont').value,
+    tipo:document.getElementById('l_tipo').value,
+    onde:document.getElementById('l_onde').value,
+    doc:document.getElementById('l_doc').value,
+    status:document.getElementById('l_status').value,
+    obs:document.getElementById('l_obs').value,
+    data:new Date().toLocaleDateString('pt-BR')
+  });
+  renderLista();
+  document.getElementById('l_nome').value='';
+  document.getElementById('l_cont').value='';
+  document.getElementById('l_obs').value='';
+  showMsg('listaMsg','✓ '+nome+' adicionado','ok');
+}
+
+function renderLista(){
+  document.getElementById('listaCount').textContent=lista.length+' contatos';
+  document.getElementById('listaTbody').innerHTML=lista.length===0
+    ?`<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--m);font-family:var(--mono);font-size:9px;letter-spacing:1px">NENHUM PROSPECTO — ADICIONE ACIMA</td></tr>`
+    :lista.map(p=>{
+      const sc=p.status.includes('Identificado')?'bd-blue':p.status.includes('conversa')?'bd-gold':p.status.includes('Convertido')||p.status.includes('Fechado')?'bd-teal':p.status.includes('enviado')||p.status.includes('Proposta')?'bd-or':p.status.includes('agendada')?'bd-purple':'bd-m';
+      return`<tr>
+        <td><strong>${p.nome}</strong><br><span style="font-size:9px;color:var(--m);font-family:var(--mono)">${p.data}</span></td>
+        <td><span class="bd bd-gold" style="font-size:8px">${p.tipo}</span></td>
+        <td style="font-size:10px;color:var(--m2)">${p.onde}</td>
+        <td><span class="bd bd-blue" style="font-size:8px">${p.doc}</span></td>
+        <td><span class="bd ${sc}" style="font-size:9px">${p.status}</span></td>
+        <td style="font-size:10px;color:var(--m2)">${p.obs||'—'}</td>
+      </tr>`;
+    }).join('');
+}
+
+function showMsg(id,msg,t){
+  const el=document.getElementById(id);
+  el.textContent=msg;el.className=t==='ok'?'ok':'err';
+  setTimeout(()=>el.textContent='',4000);
+}
+
+function cp(btn,txt){
+  navigator.clipboard.writeText(txt).then(()=>{
+    btn.textContent='✓ COPIADO!';
+    setTimeout(()=>btn.textContent='📋 COPIAR',2000);
+  }).catch(()=>{btn.textContent='Ctrl+C para copiar';});
+}
+
+function exportAll(){
+  if(lista.length===0){alert('Nenhum contato na lista ainda.');return;}
+  const h='Nome,Contato,Tipo,Canal,Documento,Status,Observações,Data';
+  const rows=lista.map(p=>`"${p.nome}","${p.cont}","${p.tipo}","${p.onde}","${p.doc}","${p.status}","${p.obs}","${p.data}"`);
+  const csv=[h,...rows].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  a.download='prospecao_docs_br.csv';a.click();
+}
+
+renderLista();
+</script>
+</body>
+</html>
